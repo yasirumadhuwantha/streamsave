@@ -4,6 +4,15 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
 
+test('brands the web app as Streamsave with a descriptive browser title', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
+  const favicon = fs.readFileSync(path.join(__dirname, '../public/favicon.svg'), 'utf8');
+  assert.match(html, /<title>Streamsave \| Local Video Downloader<\/title>/);
+  assert.match(html, /<h1>Streamsave<\/h1>/);
+  assert.doesNotMatch(html, /<h1>Video Downloader<\/h1>/);
+  assert.match(favicon, /<title>Streamsave \| Local Video Downloader<\/title>/);
+});
+
 test('uses bundled Poppins fonts throughout the UI without external font requests', () => {
   const css = fs.readFileSync(path.join(__dirname, '../public/styles.css'), 'utf8');
   assert.doesNotMatch(css, /@import|fonts\.googleapis|JetBrains|Inter|monospace/);
