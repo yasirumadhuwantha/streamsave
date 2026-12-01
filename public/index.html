@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1713" />
+  <title>Video Downloader</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 15v5h14v-5" /></symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24"><path d="m10 13 4-2m-5 5H7a4 4 0 0 1 0-8h3m4 0h3a4 4 0 0 1 0 8h-3" /></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8" /></symbol>
+    <symbol id="icon-speed" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0H4Zm8-4 4-5M7 12l1 1m4-7v2m6 4-1 1" /></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" /></symbol>
+    <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m7 10 2 2-2 2m5 0h5" /></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 9h18M7 5v4m5-4v4m5-4v4" /></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M19 10a7 7 0 1 0-1 7m1-12v5h-5" /></symbol>
+  </svg>
+  <main class="app">
+    <header class="card app-header">
+      <div class="brand">
+        <div class="logo"><svg class="icon"><use href="#icon-download" /></svg></div>
+        <div><h1>Video Downloader</h1><p>Paste a video URL and hit Download</p></div>
+      </div>
+      <div class="status-pill" aria-live="polite">
+        <span class="status-dot"></span><span><strong id="activeCount">0</strong> Active</span>
+        <span class="status-separator">·</span><span><strong id="savedCount">0</strong> Saved</span>
+      </div>
+      <span class="badge mobile-badge">Video / yt-dlp</span>
+    </header>
+    <div class="layout">
+      <section class="card capture-card" aria-labelledby="captureTitle">
+        <div class="capture-header"><h2 id="captureTitle">Capture Stream</h2><span class="badge">Video / yt-dlp</span></div>
+        <form id="downloadForm">
+          <div class="fields">
+            <div class="url-field">
+              <label for="urlInput">Video URL</label>
+              <div class="url-wrap">
+                <svg class="icon"><use href="#icon-link" /></svg>
+                <input type="url" id="urlInput" placeholder="https://vimeo.com/your-video" autocomplete="url" required />
+                <button type="button" class="clear-btn" id="clearBtn" aria-label="Clear URL" hidden><svg class="icon"><use href="#icon-close" /></svg></button>
+              </div>
+            </div>
+            <div class="quality-field">
+              <label for="quality">Quality</label>
+              <div class="quality-select-wrap">
+                <select id="quality"><option value="best">Best Available</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360" selected>360p</option></select>
+              </div>
+            </div>
+          </div>
+          <button type="submit" id="dlBtn"><svg class="icon" id="downloadIcon"><use href="#icon-download" /></svg><span class="spinner" id="spinner" hidden></span><span id="dlBtnText">Download</span></button>
+        </form>
+      </section>
+      <section class="stats-row" aria-label="Download statistics">
+        <div class="card stat-card"><div class="stat-label">Speed <svg class="icon"><use href="#icon-speed" /></svg></div><div class="stat-value" id="statSpeed">—</div><div class="stat-sub" id="statSpeedPeak">Waiting for a download</div></div>
+        <div class="card stat-card"><div class="stat-label">Remaining <svg class="icon clock-icon"><use href="#icon-clock" /></svg></div><div class="stat-value" id="statEta">—</div><div class="stat-sub" id="statFrag">No active stream</div></div>
+      </section>
+      <section class="card log-card" aria-labelledby="logTitle">
+        <div class="log-header"><h2 id="logTitle"><svg class="icon"><use href="#icon-terminal" /></svg>Live Stream Output</h2><div class="log-meta"><span id="logPercent">0.0%</span><span id="logSize"></span></div></div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div>
+        <div id="logOutput" role="log" aria-label="Download output"><div class="log-placeholder"><svg class="icon"><use href="#icon-terminal" /></svg><span>Waiting for a stream…</span><span class="log-hint">Your download output will appear here.</span></div></div>
+      </section>
+      <section class="card files-card" aria-labelledby="filesTitle">
+        <div class="files-header"><h2 id="filesTitle">Your Temporary Files <span class="count-badge" id="fileCount">0</span></h2><button type="button" class="refresh-btn" id="refreshBtn"><svg class="icon"><use href="#icon-refresh" /></svg>Refresh</button></div>
+        <p>Files are private to this browser session and expire automatically. Clearing cookies or a server restart removes access.</p>
+        <div id="fileList" aria-live="polite"><div class="empty-state">Loading your files…</div></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Video Downloader</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#203b2f" />
+      <stop offset="1" stop-color="#09110e" />
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="30.5" height="30.5" rx="8" fill="url(#surface)" stroke="#486453" stroke-width="1.5" />
+  <rect x="5" y="7" width="22" height="16" rx="3" fill="#0a130e" stroke="#56e3bd" stroke-width="2" />
+  <path d="m10 11 7 4-7 4Z" fill="#56e3bd" />
+  <circle cx="23" cy="23" r="8" fill="#35caaa" />
+  <path d="M23 18.5v9m-3.5-3.5 3.5 3.5 3.5-3.5" fill="none" stroke="#073a2d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
